@@ -1,0 +1,73 @@
+<div class="container">
+    <h2 class="text-center text-primary"> Gestión de Mascotas</h2>
+
+    <!-- Filtros -->
+    <div class="row g-3 align-items-center bg-light p-3 rounded shadow-sm">
+        <div class="col-md-6">
+          <input type="text" class="form-control" placeholder=" Filtrar por nombre"
+            [(ngModel)]="filtroNombre" (input)="aplicarFiltros()">
+          <input type="text" class="form-control" placeholder=" Filtrar por especie"
+            [(ngModel)]="filtroEspecie" (input)="aplicarFiltros()">
+        </div>
+    </div>
+
+  <!-- Tabla de Mascotas -->
+  <div class="table-responsive shadow-sm">
+    <table class="table table-hover table-bordered align-middle text-center">
+          <th>Nombre</th>
+          <th>Especie</th>
+          <th>Edad</th>
+          <th>Acciones</th>
+      <tbody>
+        <tr *ngFor="let mascota of mascotas">
+          <td>{{ mascota.nombre }}</td>
+          <td>{{ mascota.especie }}</td>
+          <td>{{ mascota.edad }}</td>
+          <td>
+            <button class="btn btn-sm btn-outline-primary me-1" (click)="editar(mascota)">
+              Editar
+            </button>
+            <button class="btn btn-sm btn-outline-danger" (click)="eliminar(mascota.id!)">
+              Eliminar
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Formulario -->
+    <h2 class="text-success">{{ mascotaEditando ? ' Editar Mascota' : ' Nueva Mascota' }}</h2>
+    <form [formGroup]="form" (ngSubmit)="crear()">
+        <div class="col-md-4">
+          <label for="nombre" class="form-label fw-bold">Nombre</label>
+          <input type="text" id="nombre" class="form-control" formControlName="nombre">
+          <div *ngIf="form.get('nombre')?.invalid && form.get('nombre')?.touched" class="text-danger small">
+            Nombre requerido (mínimo 2 caracteres)
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label for="especie" class="form-label fw-bold">Especie</label>
+          <input type="text" id="especie" class="form-control" formControlName="especie">
+          <div *ngIf="form.get('especie')?.invalid && form.get('especie')?.touched" class="text-danger small">
+            Especie requerida
+          </div>
+        </div>
+        <div class="col-md-4">
+          <label for="edad" class="form-label fw-bold">Edad</label>
+          <input type="number" id="edad" class="form-control" formControlName="edad">
+          <div *ngIf="form.get('edad')?.invalid && form.get('edad')?.touched" class="text-danger small">
+            Edad válida requerida
+          </div>
+        </div>
+
+      <div class="d-flex justify-content-start">
+        <button class="btn btn-success" type="submit" [disabled]="form.invalid">
+          {{ mascotaEditando ? ' Actualizar' : ' Crear' }}
+        </button>
+        <button *ngIf="mascotaEditando" type="button" class="btn btn-secondary ms-2" (click)="cancelarEdicion()">
+          Cancelar
+        </button>
+      </div>
+   </form>
+</div>
