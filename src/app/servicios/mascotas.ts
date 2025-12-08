@@ -7,7 +7,7 @@ import { MascotaModel } from '../modelos/mascota';
   providedIn: 'root'
 })
 export class MascotasService {
-  private apiUrl = 'https://veterinaria-express.onrender.com'; 
+  private apiUrl = 'https://veterinaria-express.onrender.com/api/mascotas'; 
 
   constructor(private http: HttpClient) {}
 
